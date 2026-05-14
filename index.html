@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Servicio</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS del formato PDF/JPG -->
+    <link rel="stylesheet" href="reporte.css">
+
+    <!-- Signature Pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+</head>
+
+<body class="p-3">
+
+    <div class="container">
+
+        <h2 class="text-center mb-4">Hoja de Servicio</h2>
+
+        <div id="alerta" class="alert d-none" role="alert"></div>
+
+        <!-- ========== FORMULARIO PRINCIPAL ========== -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Datos Generales</div>
+            <div class="card-body">
+
+                <form id="supervision-form">
+
+                    <div class="row">
+                        <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Nombre del Tecnico</label>
+                            <input id="nombre" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Sala</label>
+                            <input id="sala" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Operadora de casino</label>
+                            <input id="operadora" class="form-control" required>
+                        </div>
+                        </div>
+
+                        <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Region</label>
+                            <select id="region" class="form-control" required>
+                                <option value="">Seleccione</option>
+                                <option>Tijuana</option>
+                                <option>Centro</option>
+                                <option>Monterrey</option>
+                                <option>Pacifico</option>
+                                <option>Guadalajara</option>
+                                <option>Peninsula</option>
+                                <option>CDMX1</option>
+                                <option>CDMX2</option>
+                                <option>Puebla/Veracruz</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Folio SISCO</label>
+                            <input id="sisco" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Folio Cliente</label>
+                            <input id="fcliente" class="form-control" required>
+                        </div>
+                        </div>
+
+                        <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Licencia</label>
+                            <input id="licencia" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Tipo de Maquina</label>
+                            <select id="tmaquina" class="form-control" required>
+                                <option value="">Seleccione</option>
+                                <option>Slot</option>
+                                <option>Bingo</option>
+                                <option>Slot-Bingo</option>
+                            </select>
+                        </div>
+                        </div>
+
+                        <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>Fecha</label>
+                            <input id="fecha" type="date" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Hora de Llegada</label>
+                            <input id="llegada" type="time" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label>Hora de Salida</label>
+                            <input id="salida" type="time" class="form-control" required>
+                        </div>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- ========== CHECKLIST ========== -->
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">Datos Hoja</div>
+
+            <div class="card-body">
+                <form id="checklist-form" class="row">
+                    <div class="row">
+                    <div class="col-md-12 mb-6">
+                        <label>Origen del Servicio</label>
+                        <select data-id="origen"class="form-control" required>
+                                <option value="">Seleccione</option>
+                                <option>Atencion de Incidencia</option>
+                                <option>Solicitud de Sala</option>
+                                <option>Visita Programada</option>
+                                <option>Tecnico de base</option>
+                            </select>
+                    </div>
+                    </div>
+
+                    <div class="row">
+                    <div>
+                        <label>Diagnostico</label>
+                        <textarea id="diagnostico" name="diagnostico" data-id="diagnostico" class="form-control" rows="3" required ></textarea>
+                    </div>
+                    </div>
+
+                    <div id="contenedorRefacciones">
+                        <div class="row refaccion mb-2">
+                            <div class="col-md-4">
+                                <label>Codigo de Refaccion</label>
+                                <input name="codigoref[]" class="form-control">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>Descripcion de Refaccion</label>
+                                <input name="descref[]" class="form-control">
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="button" class="btn btn-success" onclick="agregarRefaccion()">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                    <div class="col-md-12 mb-6">
+                        <label>Actividades Realizadas</label>
+                        <textarea id="actividades" name="actividades" data-id="actividades" class="form-control" rows="3" required ></textarea>
+                    </div>
+                    </div>
+
+                    <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Borrado de Contadores</label>
+                        <select data-id="contadores"class="form-control" required>
+                                <option value="">Seleccione</option>
+                                <option>Si</option>
+                                <option>No</option>
+                            </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Maquina Operativa</label>
+                        <select data-id="operativa"class="form-control" required>
+                                <option value="">Seleccione</option>
+                                <option>Si</option>
+                                <option>No</option>
+                            </select>
+                    </div>
+                    </div>
+
+                    <div class="row">
+                    <div>
+                        <label>Observaciones de Sala</label>
+                        <textarea id="observaciones" name="observaciones" data-id="observaciones" class="form-control" rows="3" required ></textarea>
+                    </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+<!-- ========== FIRMA TECNICO ========== -->
+<div class="card mb-4">
+    <div class="card-header bg-dark text-white text-center">
+        Firma Tecnico
+    </div>
+
+    <div class="card-body text-center">
+        <div class="d-flex justify-content-center">
+            <div class="signature-box">
+                <canvas id="firma-tecnico"></canvas>
+                <span id="label-firma-tecnico" class="firma-label">Firme aqui</span>
+            </div>
+        </div>
+
+        <button onclick="limpiarFirma('firma-tecnico','label-firma-tecnico')" 
+                class="btn btn-outline-secondary btn-sm mt-2">
+            Limpiar firma
+        </button>
+    </div>
+</div>
+
+<!-- ========== FIRMA SALA ========== -->
+<div class="card mb-4">
+    <div class="card-header bg-dark text-white text-center">
+        Firma Responsable de Sala
+    </div>
+
+    <div class="card-body text-center">
+
+        <div class="mb-3 col-md-6 mx-auto">
+            <label>Nombre del Responsable de Sala</label>
+            <input id="rsala" class="form-control text-center" required>
+        </div>
+
+        <div class="mb-3 col-md-6 mx-auto">
+            <label>Puesto</label>
+            <input id="psala" class="form-control text-center" required>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <div class="signature-box">
+                <canvas id="firma-sala"></canvas>
+                <span id="label-firma-sala" class="firma-label">Firme aqui</span>
+            </div>
+        </div>
+
+        <button onclick="limpiarFirma('firma-sala','label-firma-sala')" 
+                class="btn btn-outline-secondary btn-sm mt-2">
+            Limpiar firma
+        </button>
+
+    </div>
+</div>
+        <!-- ========== BOTONES ========== -->
+        <div class="text-center mb-5">
+            <button id="btn-pdf" class="btn btn-danger">Generar PDF</button>
+            <button id="btn-jpg" class="btn btn-warning">Generar JPG</button>
+            <button id="btn-txt" class="btn btn-info">Generar TXT</button>
+        </div>
+        <div class="text-center mb-5">
+            <button id="btn-correo" class="btn btn-success">Enviar por Correo</button>
+        </div>
+
+
+    </div>
+
+    <!-- ========= REPORTE OCULTO (PDF/JPG) ========= -->
+    <div id="reporte-checklist" ></div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- html2canvas + jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- script -->
+    <script src="script.js"></script>
+    <script>
+let formularioModificado = false;
+
+document.querySelectorAll("input, textarea, select").forEach(element => {
+    element.addEventListener("change", () => {
+        formularioModificado = true;
+    });
+});
+
+window.addEventListener("beforeunload", function (e) {
+    if (formularioModificado) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
+</script>
+
+</body>
+</html>
